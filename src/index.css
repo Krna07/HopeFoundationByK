@@ -1,1 +1,184 @@
-@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-slate-custom-50 text-charcoal-800 font-inter;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Button Components */
+  .btn-primary {
+    @apply bg-hope-blue-500 hover:bg-hope-blue-600 text-white font-medium px-6 py-3 rounded-xl transition-all duration-200 shadow-soft hover:shadow-medium focus:outline-none focus:ring-2 focus:ring-hope-blue-500 focus:ring-offset-2;
+  }
+
+  .btn-secondary {
+    @apply bg-white hover:bg-slate-custom-50 text-hope-blue-500 font-medium px-6 py-3 rounded-xl border border-hope-blue-200 transition-all duration-200 shadow-soft hover:shadow-medium focus:outline-none focus:ring-2 focus:ring-hope-blue-500 focus:ring-offset-2;
+  }
+
+  .btn-success {
+    @apply bg-compassion-green-500 hover:bg-compassion-green-600 text-white font-medium px-6 py-3 rounded-xl transition-all duration-200 shadow-soft hover:shadow-medium focus:outline-none focus:ring-2 focus:ring-compassion-green-500 focus:ring-offset-2;
+  }
+
+  .btn-warning {
+    @apply bg-warmth-orange-500 hover:bg-warmth-orange-600 text-white font-medium px-6 py-3 rounded-xl transition-all duration-200 shadow-soft hover:shadow-medium focus:outline-none focus:ring-2 focus:ring-warmth-orange-500 focus:ring-offset-2;
+  }
+
+  .btn-ghost {
+    @apply bg-transparent hover:bg-slate-custom-100 text-charcoal-700 font-medium px-6 py-3 rounded-xl transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-slate-custom-300 focus:ring-offset-2;
+  }
+
+  /* Card Components */
+  .card {
+    @apply bg-white rounded-2xl shadow-soft border border-slate-custom-200/50 overflow-hidden;
+  }
+
+  .card-hover {
+    @apply card hover:shadow-medium hover:-translate-y-1 transition-all duration-300;
+  }
+
+  /* Input Components */
+  .input-field {
+    @apply w-full px-4 py-3 border border-slate-custom-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-hope-blue-500 focus:border-transparent transition-all duration-200 bg-white;
+  }
+
+  .input-error {
+    @apply border-red-300 focus:ring-red-500;
+  }
+
+  /* Badge Components */
+  .badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-sm font-medium;
+  }
+
+  .badge-success {
+    @apply badge bg-compassion-green-100 text-compassion-green-800;
+  }
+
+  .badge-warning {
+    @apply badge bg-warmth-orange-100 text-warmth-orange-800;
+  }
+
+  .badge-info {
+    @apply badge bg-hope-blue-100 text-hope-blue-800;
+  }
+
+  .badge-neutral {
+    @apply badge bg-slate-custom-100 text-slate-custom-800;
+  }
+
+  /* Progress Components */
+  .progress-bar {
+    @apply w-full bg-slate-custom-200 rounded-full h-2 overflow-hidden;
+  }
+
+  .progress-fill {
+    @apply h-full bg-gradient-to-r from-compassion-green-500 to-hope-blue-500 rounded-full transition-all duration-500 ease-out;
+  }
+
+  /* Text Styles */
+  .text-gradient {
+    @apply bg-gradient-to-r from-hope-blue-600 to-compassion-green-600 bg-clip-text text-transparent;
+  }
+
+  .heading-1 {
+    @apply text-4xl md:text-5xl font-bold text-charcoal-800 leading-tight;
+  }
+
+  .heading-2 {
+    @apply text-3xl md:text-4xl font-bold text-charcoal-800 leading-tight;
+  }
+
+  .heading-3 {
+    @apply text-2xl md:text-3xl font-semibold text-charcoal-800 leading-tight;
+  }
+
+  .body-large {
+    @apply text-lg text-slate-custom-600 leading-relaxed;
+  }
+
+  .body-text {
+    @apply text-base text-slate-custom-600 leading-relaxed;
+  }
+
+  /* Layout Components */
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-padding {
+    @apply py-16 md:py-24;
+  }
+
+  /* Animation Classes */
+  .animate-fade-in-up {
+    animation: fadeInUp 0.6s ease-out forwards;
+  }
+
+  .animate-stagger {
+    animation-delay: var(--stagger-delay, 0ms);
+  }
+
+  /* Loading States */
+  .skeleton {
+    @apply animate-pulse bg-slate-custom-200 rounded;
+  }
+
+  .loading-spinner {
+    @apply animate-spin rounded-full border-2 border-slate-custom-300 border-t-hope-blue-500;
+  }
+
+  /* Hover Effects */
+  .hover-lift {
+    @apply transition-transform duration-200 hover:-translate-y-1;
+  }
+
+  .hover-glow {
+    @apply transition-shadow duration-200 hover:shadow-strong;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-slate-custom-100;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-custom-300 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-custom-400;
+}
+
+/* Focus Styles */
+.focus-visible {
+  @apply focus:outline-none focus:ring-2 focus:ring-hope-blue-500 focus:ring-offset-2;
+}
